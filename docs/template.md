@@ -12,7 +12,7 @@ What is the specific choice we are committing to?
 
 ## Consequences
 
-What happens next because of this choice? Every architectural decision has trade-offs. Be honest about both sides:
+What happens next because of this choice? Every architectural decision has trade-offs.
 
 ### Positive (Upsides)
 
