@@ -1,26 +1,20 @@
-# ADR-000: Decision to choose
+# ADR-003: Development Framework
 
 - **Status:** Accepted 
 
 ## Context
-
-The application must be scalable and allow easy maintenance of the codebase. 
+The application requires a scalable, easily maintainable codebase that supports cross-platform deployment while keeping development efficient.  
 
 ## Decision
-
-	
-To apply learnings from this course, we will be using React Native framework for this mobile application
+To apply learnings from this course, we will be using React Native framework for this mobile application.
 
 ## Consequences
-
 Using react native allows us to support both major mobile platforms in Android and iOS. 
 
 ### Positive (Upsides)
-
-- [Benefit 1, e.g., Faster development time for tab navigation]
-- [Benefit 2, e.g., Reduced boilerplate code]
+- Enable cross-platform development for both iOS and Android from a single project. 
+- Since react-native is component driven, specific game components can easily be customized in terms of functionality. 
 
 ### Negative / Neutral (Downsides/Risks)
-
-- [Trade-off 1, e.g., Increased dependency on a single framework]
-- [Trade-off 2, e.g., More work/ things to be considered]
+- Increased dependency on one framework
+- Requires managing platform specific dependencies like shadow effects, icons, etc. 
