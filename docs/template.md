@@ -1,25 +1,29 @@
-# ADR-000: Title
+# ADR-003: Decision to choose the Navigation Strategy
 
-- **Status:** Accepted / Rejected / Pending
+- **Status:** Accepted
 
 ## Context
 
-What is the problem or technical constraint we are facing? Provide possible options as a solution.
+The user must be able to navigate through the application smoothly and intuitively. Options available: 
+
+   - Stack 
+
+   - Tab
 
 ## Decision
 
-What is the specific choice we are committing to?
+Implement a Stack Navigation strategy. The main home screen will act as the root, and selecting a minigame will push it on top of that view. This allows the user to easily come back to the home screen and for development it is much easier to scale and add more minigames using a stack navigation strategy as tabs would not be applicable if ever the app was to feature more than 6 games.  
+
+Tab navigation can be used for pages like high scores, profile, etc. 
 
 ## Consequences
 
-What happens next because of this choice? Every architectural decision has trade-offs.
-
 ### Positive (Upsides)
 
-- [Benefit 1, e.g., Faster development time for tab navigation]
-- [Benefit 2, e.g., Reduced boilerplate code]
+   - Users can easily navigate to home page with a back button 
+
+   - Keeps the layout clean as the minigame buttons do not have to be stuck on a navbar 
 
 ### Negative / Neutral (Downsides/Risks)
 
-- [Trade-off 1, e.g., Increased dependency on a single framework]
-- [Trade-off 2, e.g., More work/ things to be considered]
+- If a game would require internal stack navigation itself, it could create excessive screen nesting, making it unintuitive for users to navigate around
