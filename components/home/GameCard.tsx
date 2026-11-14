@@ -31,12 +31,12 @@ export default function GameCard({ id, title, image, onPress }: GameCardProps) {
       {/* filter over the card for text readability*/}
       <View className="absolute inset-0 bg-zinc-700/50" />
 
-      {/* 3. Card Content (stacked on top using relative & z-10) */}
+      {/* card details */}
       <View className="flex-1 justify-between p-4 relative z-10">
-        <Text className="text-white text-3xl tracking-tight font-bold">
+        <Text className="text-white text-2xl tracking-tight font-bold">
           {title}
         </Text>
-        <Text className="absolute right-3 bottom-3 text-cyan-600 text-xs font-bold bg-black p-2.5 rounded-full">
+        <Text className="absolute right-3 bottom-3 text-cyan-600 text-xs font-bold bg-black/60 p-2.5 rounded-full">
           PLAY NOW →
         </Text>
       </View>
