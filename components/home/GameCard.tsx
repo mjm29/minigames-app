@@ -11,10 +11,32 @@ interface GameCardProps {
   title: string;
   subtitle: string;
   image: ImageSourcePropType;
+  isCompact?: boolean; //render square icons if true
   onPress: () => void;
 }
 
-export default function GameCard({ id, title, image, onPress }: GameCardProps) {
+export default function GameCard({
+  id,
+  title,
+  image,
+  isCompact,
+  onPress,
+}: GameCardProps) {
+  if (isCompact) {
+    return (
+      <TouchableOpacity
+        onPress={onPress}
+        activeOpacity={0.8}
+        className="w-20 h-20 mb-3 rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 relative"
+      >
+        <Image
+          source={image}
+          resizeMode="cover"
+          className="absolute inset-0 w-full h-full"
+        />
+      </TouchableOpacity>
+    );
+  }
   return (
     <TouchableOpacity
       onPress={onPress}
