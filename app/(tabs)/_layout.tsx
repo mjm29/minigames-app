@@ -1,10 +1,10 @@
 import { Tabs } from "expo-router";
-import { SymbolView } from "expo-symbols";
 
 import { GameLayoutProvider } from "@/components/home/GameLayoutProvider";
 import { useClientOnlyValue } from "@/components/useClientOnlyValue";
 import { useColorScheme } from "@/components/useColorScheme";
 import Colors from "@/constants/Colors";
+import Ionicons from "@react-native-vector-icons/ionicons";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
@@ -23,15 +23,11 @@ export default function TabLayout() {
           name="index"
           options={{
             title: "Home",
-            tabBarIcon: ({ color }) => (
-              <SymbolView
-                name={{
-                  ios: "chevron.left.forwardslash.chevron.right",
-                  android: "code",
-                  web: "code",
-                }}
-                tintColor={color}
-                size={28}
+            tabBarIcon: ({ focused, color }) => (
+              <Ionicons
+                name={focused ? "home" : "home-outline"}
+                size={24}
+                color={color}
               />
             ),
             headerShown: false,
@@ -41,15 +37,11 @@ export default function TabLayout() {
           name="profile"
           options={{
             title: "Profile",
-            tabBarIcon: ({ color }) => (
-              <SymbolView
-                name={{
-                  ios: "chevron.left.forwardslash.chevron.right",
-                  android: "code",
-                  web: "code",
-                }}
-                tintColor={color}
-                size={28}
+            tabBarIcon: ({ focused, color }) => (
+              <Ionicons
+                name={focused ? "person-circle" : "person-circle-outline"}
+                size={24}
+                color={color}
               />
             ),
           }}
