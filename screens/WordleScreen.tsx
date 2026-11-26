@@ -1,8 +1,7 @@
-import { router } from "expo-router";
-import { Background } from "expo-router/build/react-navigation/index.js";
-import { Button, View, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Slate } from "@/constants/WordleTheme";
+import { router } from "expo-router";
+import { Button, StyleSheet, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 export default function CardScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -18,11 +17,8 @@ export default function CardScreen() {
   );
 }
 const styles = StyleSheet.create({
-  safeArea:{
+  safeArea: {
     flex: 1,
     backgroundColor: Slate.background,
   },
-
-  }
-
-)
+});
