@@ -1,13 +1,28 @@
-import { useRouter } from "expo-router";
-import { Text, View } from "react-native";
+import { router } from "expo-router";
+import { Background } from "expo-router/build/react-navigation/index.js";
+import { Button, View, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Slate } from "@/constants/WordleTheme";
 export default function CardScreen() {
-  const router = useRouter();
   return (
     <SafeAreaView>
       <View className="flex items-center m-2 p-2">
-        <Text>Wordle Screen Placeholder</Text>
+        <Button
+          onPress={() => router.push("/game/WordlePlay")}
+          title="Play"
+          color="beige"
+        />
+        <Button onPress={() => router.back()} title="back" color={"beige"} />
       </View>
     </SafeAreaView>
   );
 }
+const styles = StyleSheet.create({
+  safeArea:{
+    flex: 1,
+    backgroundColor: Slate.background,
+  },
+
+  }
+
+)
