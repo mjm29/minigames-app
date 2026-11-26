@@ -1,4 +1,3 @@
-export const Slate = 
-{
-    
-}
+export const Slate = {
+  background: "#006666",
+};

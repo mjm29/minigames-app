@@ -5,7 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Slate } from "@/constants/WordleTheme";
 export default function CardScreen() {
   return (
-    <SafeAreaView>
+    <SafeAreaView style={styles.safeArea}>
       <View className="flex items-center m-2 p-2">
         <Button
           onPress={() => router.push("/game/WordlePlay")}
