@@ -2,8 +2,8 @@ import { useLocalSearchParams } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 
 import BettingGameScreen from "@/screens/BettingGameScreen";
+import WordlePlay from "@/screens/WordlePlay";
 import WordleScreen from "@/screens/WordleScreen";
-
 export default function GameSwitchboard() {
   const { id } = useLocalSearchParams();
 
@@ -11,6 +11,8 @@ export default function GameSwitchboard() {
     switch (id) {
       case "wordle":
         return <WordleScreen />;
+      case "WordlePlay":
+        return <WordlePlay />;
       case "betting":
         return <BettingGameScreen />;
       default:
