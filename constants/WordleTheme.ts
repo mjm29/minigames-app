@@ -1,5 +1,5 @@
 export const WordleColors = {
-  background: "#006666",
+  background: "#000000",
   headerBorder: "#3A3A3C",
   titleText: "#D7DADC",
   iconColor: "#D7DADC",

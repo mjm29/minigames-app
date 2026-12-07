@@ -12,7 +12,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { WordleColors } from "@/constants/WordleTheme";
-import { getRandomWord } from "@/utils/wordleStorage";
+import { getRandomWord, loadGame, saveGame } from "@/utils/wordleStorage";
 
 const WORD_LENGTH = 5;
 const MAX_ATTEMPTS = 6;
@@ -87,19 +87,45 @@ export default function WordlePlay() {
   const [status, setStatus] = useState<GameStatus>("playing");
   const [message, setMessage] = useState("");
 
-  // Pick a random 5-letter word from local storage when the screen opens
+  // Pick a random 5-letter word from local storage and save the fresh game
   const startNewGame = async () => {
-    const word = await getRandomWord();
-    setTargetWord(word.toUpperCase());
+    const word = (await getRandomWord()).toUpperCase();
+    setTargetWord(word);
     setGuesses([]);
     setCurrentGuess("");
     setStatus("playing");
     setMessage("");
+    saveGame({
+      targetWord: word,
+      guesses: [],
+      currentGuess: "",
+      status: "playing",
+      message: "",
+    });
   };
 
+  // Restore saved progress when returning to the screen, or start a new game
   useEffect(() => {
-    startNewGame();
+    const init = async () => {
+      const saved = await loadGame();
+      if (saved && saved.targetWord) {
+        setTargetWord(saved.targetWord);
+        setGuesses(saved.guesses);
+        setCurrentGuess(saved.currentGuess || "");
+        setStatus(saved.status);
+        setMessage(saved.message || "");
+      } else {
+        await startNewGame();
+      }
+    };
+    init();
   }, []);
+
+  // Save progress whenever the board or current typed letters change
+  useEffect(() => {
+    if (!targetWord) return;
+    saveGame({ targetWord, guesses, currentGuess, status, message });
+  }, [targetWord, guesses, currentGuess, status, message]);
 
   // Go back to the Wordle home screen
   const handleBackToHome = () => {
