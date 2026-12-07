@@ -77,7 +77,7 @@ function FaceDownCard() {
 
 type RoundStatus = "playing" | "win" | "lose" | "push";
 
-export default function BlackjackScreen({ onBack }: { onBack?: () => void }) {
+export function BlackjackScreen({ onBack }: { onBack?: () => void }) {
   const router = useRouter();
   const [deck, setDeck] = useState<Card[]>(() => createShuffledDeck());
   const [playerHand, setPlayerHand] = useState<Card[]>([]);
