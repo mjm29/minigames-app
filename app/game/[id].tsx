@@ -2,6 +2,7 @@ import { useLocalSearchParams } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 
 import BettingGameScreen from "@/screens/BettingGameScreen";
+import BlackjackScreen from "@/screens/BlackjackScreen";
 import WordleScreen from "@/screens/WordleScreen";
 
 export default function GameSwitchboard() {
@@ -13,6 +14,8 @@ export default function GameSwitchboard() {
         return <WordleScreen />;
       case "betting":
         return <BettingGameScreen />;
+      case "blackjack":
+        return <BlackjackScreen />;
       default:
         return (
           <View style={styles.errorContainer}>
