@@ -44,8 +44,8 @@ export default function Dice({ value }: DiceProps) {
 
 const styles = StyleSheet.create({
   die: {
-    width: 90,
-    height: 90,
+    width: 150,
+    height: 150,
     borderRadius: 16,
     backgroundColor: Felt.white,
     borderWidth: 3,
