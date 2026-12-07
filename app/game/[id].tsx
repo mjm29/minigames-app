@@ -2,6 +2,8 @@ import { useLocalSearchParams } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 
 import BettingGameScreen from "@/screens/BettingGameScreen";
+import { BlackjackScreen } from "@/screens/BlackjackScreen";
+import WordlePlay from "@/screens/WordlePlay";
 import WordleScreen from "@/screens/WordleScreen";
 export default function GameSwitchboard() {
   const { id } = useLocalSearchParams();
