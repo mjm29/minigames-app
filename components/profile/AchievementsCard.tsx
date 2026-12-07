@@ -9,9 +9,9 @@ const DEFAULT_ACHIEVEMENTS = [
     unlocked: true,
   },
   {
-    id: "color-echo",
-    title: "Color Echo",
-    desc: "Reach a streak of 5 in 4-Color Memory",
+    id: "lucky-streak",
+    title: "Lucky Streak",
+    desc: "Reach a streak of 5 in odd or even",
     unlocked: false,
   },
   {
@@ -21,9 +21,9 @@ const DEFAULT_ACHIEVEMENTS = [
     unlocked: false,
   },
   {
-    id: "pair-hunter",
-    title: "Pair Hunter",
-    desc: "Match all pairs in Card Flip",
+    id: "evergreen",
+    title: "Evergreen",
+    desc: "Solve wordle with only green letters",
     unlocked: false,
   },
 ];
