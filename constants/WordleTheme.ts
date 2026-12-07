@@ -1,2 +1,22 @@
 export const WordleColors = {
   background: "#006666",
+  headerBorder: "#3A3A3C",
+  titleText: "#D7DADC",
+  iconColor: "#D7DADC",
+  tileEmptyBorder: "#3A3A3C",
+  tileActiveBorder: "#565758",
+  tileText: "#FFFFFF",
+  correct: "#538D4E",
+  present: "#B59F3B",
+  absent: "#3A3A3C",
+  keyBackground: "#565758",
+  keyAbsent: "#272729",
+  keyText: "#D7DADC",
+  keyActiveText: "#FFFFFF",
+  keyAbsentText: "#787C7E",
+  toastBackground: "#D7DADC",
+  toastText: "#121213",
+  modalBackground: "#1E1E20",
+  modalBorder: "#3A3A3C",
+} as const;
+
