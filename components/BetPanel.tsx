@@ -6,6 +6,9 @@ import { Felt } from '@/constants/BettingTheme';
 
 type BetPanelProps = {
   balance: number;
+  bestBalance: number; // 🏆 most money they've ever had
+  canCashOut: boolean;
+  onCashOut: () => void;
   betText: string; // what's typed in the bet box
   onChangeBet: (text: string) => void;
   problem?: string; // e.g. "Not enough money", shown in red-ish text
@@ -18,15 +21,36 @@ export function cleanBetText(text: string): string {
 }
 
 // Shows the player's money and lets them type or tap how much to bet.
-export default function BetPanel({ balance, betText, onChangeBet, problem, onRefill }: BetPanelProps) {
+export default function BetPanel({
+  balance,
+  bestBalance,
+  canCashOut,
+  onCashOut,
+  betText,
+  onChangeBet,
+  problem,
+  onRefill,
+}: BetPanelProps) {
   const broke = balance < 1;
 
   return (
     <View style={styles.card}>
-      {/* Balance */}
+      {/* Balance, best balance and Cash Out */}
       <View style={styles.balanceRow}>
-        <Text style={styles.sectionLabel}>BALANCE</Text>
-        <Text style={styles.balance}>{formatMoney(balance)}</Text>
+        <View>
+          <Text style={styles.sectionLabel}>BALANCE</Text>
+          <Text style={styles.balance}>{formatMoney(balance)}</Text>
+          <Text style={styles.best}>🏆 Best {formatMoney(bestBalance)}</Text>
+        </View>
+        <TapButton
+          onPress={onCashOut}
+          disabled={!canCashOut}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !canCashOut }}
+          style={[styles.cashOutButton, !canCashOut && styles.chipOff]}
+          pressedStyle={styles.pressed}>
+          <Text style={styles.cashOutText}>Cash Out</Text>
+        </TapButton>
       </View>
 
       {broke ? (
@@ -116,6 +140,22 @@ const styles = StyleSheet.create({
     fontSize: 26,
     fontWeight: 'bold',
     fontVariant: ['tabular-nums'],
+  },
+  best: {
+    color: Felt.mint,
+    fontSize: 12,
+    marginTop: 2,
+  },
+  cashOutButton: {
+    backgroundColor: '#7BCB8A',
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
+  cashOutText: {
+    color: Felt.ink,
+    fontSize: 14,
+    fontWeight: 'bold',
   },
   inputRow: {
     flexDirection: 'row',

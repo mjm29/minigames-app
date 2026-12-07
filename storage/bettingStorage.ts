@@ -21,6 +21,7 @@ export type Player = {
   id: string; // lowercase name, so "Bao" and "bao" are the same player
   name: string;
   balance: number;
+  bestBalance: number; // 🏆 most money they've ever had at once (their "max score")
   games: Record<BettingGame, GameStats>;
 };
 
@@ -51,6 +52,7 @@ function newPlayer(name: string): Player {
     id: playerId(name),
     name: cleanName(name),
     balance: STARTING_BALANCE,
+    bestBalance: STARTING_BALANCE,
     games: { oddEven: emptyStats(), pickNumber: emptyStats() },
   };
 }
@@ -78,10 +80,16 @@ function toStats(value: unknown): GameStats {
 }
 
 function toPlayer(value: unknown): Player | null {
-  const saved = (value ?? {}) as { name?: unknown; balance?: unknown; games?: Partial<Record<BettingGame, unknown>> };
+  const saved = (value ?? {}) as {
+    name?: unknown;
+    balance?: unknown;
+    bestBalance?: unknown;
+    games?: Partial<Record<BettingGame, unknown>>;
+  };
   if (typeof saved.name !== 'string' || !cleanName(saved.name)) return null;
   const player = newPlayer(saved.name);
   player.balance = count(saved.balance);
+  player.bestBalance = Math.max(count(saved.bestBalance), player.balance, STARTING_BALANCE);
   player.games = { oddEven: toStats(saved.games?.oddEven), pickNumber: toStats(saved.games?.pickNumber) };
   return player;
 }
@@ -138,9 +146,11 @@ export function applyBet(
     const profit = won ? bet * PAYOUT[game] : -bet;
     const stats = player.games[game];
     const streak = won ? stats.streak + 1 : 0;
+    const balance = player.balance + profit;
     return {
       ...player,
-      balance: player.balance + profit,
+      balance,
+      bestBalance: Math.max(player.bestBalance, balance),
       games: {
         ...player.games,
         [game]: {
@@ -158,6 +168,12 @@ export function applyBet(
 // Give a broke player their starting money back (their winnings record stays the same)
 export function refillBalance(save: BettingSave, id: string): BettingSave {
   return updatePlayer(save, id, (player) => ({ ...player, balance: STARTING_BALANCE }));
+}
+
+// Cash out: end this round and start a new one with the starting money.
+// Money won/lost and the best balance are kept, so cashing out can't hide losses on the ranking board.
+export function cashOut(save: BettingSave, id: string): BettingSave {
+  return refillBalance(save, id);
 }
 
 // Wipe a player's scores and money back to the start
