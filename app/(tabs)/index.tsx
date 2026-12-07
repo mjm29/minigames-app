@@ -49,6 +49,14 @@ export default function HomeScreen() {
             isCompact={compact}
             onPress={() => router.push("/game/betting")}
           />
+          <GameCard
+            id="blackjack"
+            title="Blackjack"
+            image={require("@/assets/images/home-images/blackjack-card-image.jpg")}
+            subtitle="Hit or Stand"
+            isCompact={compact}
+            onPress={() => router.push("/game/blackjack")}
+          />
         </View>
       </ScrollView>
     </SafeAreaView>
