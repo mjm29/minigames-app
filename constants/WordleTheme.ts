@@ -1,3 +1,2 @@
-export const Slate = {
+export const WordleColors = {
   background: "#006666",
-};
