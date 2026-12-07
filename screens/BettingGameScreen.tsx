@@ -3,21 +3,51 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 //do use state so if clicked then even off or if pick a numebr than pick a number
+import BetPanel from '@/components/BetPanel';
 import EvenOdd from '@/components/EvenOdd';
+import Leaderboard from '@/components/Leaderboard';
 import PickNumber from '@/components/PickNumber';
+import PlayerBar from '@/components/PlayerBar';
+import Scoreboard from '@/components/Scoreboard';
 import Switch from '@/components/Switch';
+import { formatMoney, type BettingGame } from '@/constants/BettingRules';
 import { Felt } from '@/constants/BettingTheme';
+import { useBetting } from '@/hooks/useBetting';
 
 export default function BettingGameScreen() {
   // Used by the Back button to go to the previous screen
   const router = useRouter();
   // Which game is shown (false = Odd/Even, true = Pick a Number)
   const [isSwitch, setisSwitch] = useState(false);
+  // Players, money and scores, saved to local storage so they stay after closing the app
+  const { loaded, player, leaderboard, settleBet, refill, resetCurrentPlayer, changePlayer } =
+    useBetting();
+  // What's typed in the bet box (kept as text so the box can be empty while typing)
+  const [betText, setBetText] = useState('10');
+
+  const activeGame: BettingGame = isSwitch ? 'pickNumber' : 'oddEven';
+  const bet = Number.parseInt(betText, 10) || 0;
+
+  // Why the current bet can't be placed (undefined = it's fine)
+  let betProblem: string | undefined;
+  if (!loaded) betProblem = 'Loading your money…';
+  else if (player.balance < 1) betProblem = 'Refill your balance to keep playing';
+  else if (bet < 1) betProblem = 'Enter how much you want to bet';
+  else if (bet > player.balance) betProblem = `You only have ${formatMoney(player.balance)}`;
+  const canBet = betProblem === undefined;
+
+  // Pays out a finished round to the player who started it
+  const currentId = player.id;
+  const handleResult = (game: BettingGame) => (won: boolean, stake: number) =>
+    settleBet(currentId, game, stake, won);
 
   //if switch is true then pick number component will be displayed, otherwise even odd component is displayed
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag">
         {/* Header: back button, title and subtitle */}
         <View style={styles.header}>
           <Pressable onPress={() => router.back()} hitSlop={12} style={styles.backButton}>
@@ -27,11 +57,43 @@ export default function BettingGameScreen() {
           <Text style={styles.subtitle}>Roll the dice or pick your lucky number</Text>
         </View>
 
+        {/* Who is playing (each name has its own money and scores) */}
+        <PlayerBar name={player.name} onChangePlayer={changePlayer} />
+
         {/* Toggle between the two games */}
         <Switch onSwitch={setisSwitch} isSwitch={isSwitch} />
 
-        {/* Show the selected game */}
-        {isSwitch ? <PickNumber /> : <EvenOdd />}
+        {/* Balance and how much to bet */}
+        <BetPanel
+          balance={player.balance}
+          betText={betText}
+          onChangeBet={setBetText}
+          problem={loaded && player.balance >= 1 ? betProblem : undefined}
+          onRefill={refill}
+        />
+
+        {/* Show the selected game (each has its own ROLL button) */}
+        {isSwitch ? (
+          <PickNumber
+            bet={bet}
+            canBet={canBet}
+            betProblem={betProblem}
+            onResult={handleResult('pickNumber')}
+          />
+        ) : (
+          <EvenOdd bet={bet} canBet={canBet} betProblem={betProblem} onResult={handleResult('oddEven')} />
+        )}
+
+        {/* This player's money won and wins/losses (the game being played is highlighted) */}
+        <Scoreboard
+          player={player}
+          loaded={loaded}
+          activeGame={activeGame}
+          onReset={resetCurrentPlayer}
+        />
+
+        {/* Top 10 players by money won */}
+        <Leaderboard players={leaderboard} currentPlayerId={player.id} />
       </ScrollView>
     </SafeAreaView>
   );
