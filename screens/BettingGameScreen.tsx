@@ -70,7 +70,7 @@ export default function BettingGameScreen() {
               <CashOut onAccept={cashOut}/>
             </View>
           </View>
-        )};
+        )}
         {/* Show the selected game */}
         {isSwitch ? <PickNumber /> : <EvenOdd isCashedOut = {isCashedOut} money={money} setMoney={setMoney} maxScore={maxScore} setMaxScore={setMaxScore} newGame={startNewGame} lose={lose} setLose={setLose}/>}
       </ScrollView>

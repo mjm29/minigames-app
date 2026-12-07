@@ -97,7 +97,7 @@ export default function EvenOdd({money, setMoney, maxScore, setMaxScore, isCashe
     setDiceLoading(true);
     setOldBet(bet); //only changes when the user makes a valid bet and start another round. bet changes whenever the player edits the betting input
 
-    const timer = setTimeout(() => {
+    setTimeout(() => {
       // Roll two dice and check if their sum is odd or even
       const first = rollDie();
       const second = rollDie();
@@ -170,7 +170,7 @@ export default function EvenOdd({money, setMoney, maxScore, setMaxScore, isCashe
           )}
 
         {/* Result badge (ODD/EVEN) and win/lose message */}
-        {!lose && showDice && (
+        {!lose && !isCashedOut && showDice && (
           <View style={styles.resultRow}>
             <View style={[styles.resultBadge, result !== null && styles.resultBadgeActive]}>
               <Text style={[styles.resultText, result !== null && styles.resultTextActive]}>
