@@ -1,31 +1,56 @@
-import { StyleSheet } from 'react-native';
+import FeaturedCarousel from "@/components/home/FeaturedCarousel";
+import GameCard from "@/components/home/GameCard";
+import { GameIconSwitch } from "@/components/home/GameIconSwitch"; // adjust path if located elsewhere
+import { GameLayoutContext } from "@/context/GameLayoutContext";
+import "@/global.css";
+import { useRouter } from "expo-router";
+import { useContext } from "react";
+import { ScrollView, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+export default function HomeScreen() {
+  const router = useRouter();
+  const { compact } = useContext(GameLayoutContext);
 
-export default function TabOneScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
-    </View>
+    <SafeAreaView className="flex-1 bg-slate-50 dark:bg-slate-950">
+      {/* Top Carousel */}
+      <View>
+        <FeaturedCarousel />
+      </View>
+
+      {/* Main games list */}
+      <ScrollView className="mt-8 px-4">
+        <View className="flex-row justify-between items-center mb-4">
+          <Text className="text-slate-900 dark:text-white text-base font-extrabold tracking-wide">
+            Games
+          </Text>
+          <GameIconSwitch />
+        </View>
+
+        <View
+          className={
+            compact ? "flex-row flex-wrap gap-3 w-full" : "flex-col w-full"
+          }
+        >
+          <GameCard
+            id="wordle"
+            title="Wordle"
+            image={require("@/assets/images/home-images/wordle-card.png")}
+            subtitle="5 letters 6 tries"
+            isCompact={compact}
+            onPress={() => router.push("/game/wordle")}
+          />
+          <GameCard
+            id="betting"
+            title="Betting"
+            image={require("@/assets/images/home-images/betting-banner.jpg")}
+            subtitle="Feeling lucky?"
+            isCompact={compact}
+            onPress={() => router.push("/game/betting")}
+          />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
-  },
-});
