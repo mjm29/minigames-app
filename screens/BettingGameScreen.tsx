@@ -4,13 +4,14 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 //do use state so if clicked then even off or if pick a numebr than pick a number
 import BetPanel from '@/components/BetPanel';
+import CashOut from '@/components/CashOut';
 import EvenOdd from '@/components/EvenOdd';
 import Leaderboard from '@/components/Leaderboard';
 import PickNumber from '@/components/PickNumber';
 import PlayerBar from '@/components/PlayerBar';
 import Scoreboard from '@/components/Scoreboard';
 import Switch from '@/components/Switch';
-import { formatMoney, type BettingGame } from '@/constants/BettingRules';
+import { formatMoney, STARTING_BALANCE, type BettingGame } from '@/constants/BettingRules';
 import { Felt } from '@/constants/BettingTheme';
 import { useBetting } from '@/hooks/useBetting';
 
@@ -20,8 +21,10 @@ export default function BettingGameScreen() {
   // Which game is shown (false = Odd/Even, true = Pick a Number)
   const [isSwitch, setisSwitch] = useState(false);
   // Players, money and scores, saved to local storage so they stay after closing the app
-  const { loaded, player, leaderboard, settleBet, refill, resetCurrentPlayer, changePlayer } =
+  const { loaded, player, leaderboard, settleBet, refill, cashOut, resetCurrentPlayer, changePlayer } =
     useBetting();
+  // Balance the player cashed out with (null = still playing)
+  const [cashedOut, setCashedOut] = useState<number | null>(null);
   // What's typed in the bet box (kept as text so the box can be empty while typing)
   const [betText, setBetText] = useState('10');
 
@@ -35,6 +38,8 @@ export default function BettingGameScreen() {
   else if (bet < 1) betProblem = 'Enter how much you want to bet';
   else if (bet > player.balance) betProblem = `You only have ${formatMoney(player.balance)}`;
   const canBet = betProblem === undefined;
+  // Cashing out only makes sense once the balance has moved from the starting money
+  const canCashOut = loaded && cashedOut === null && player.balance >= 1 && player.balance !== STARTING_BALANCE;
 
   // Pays out a finished round to the player who started it
   const currentId = player.id;
@@ -58,7 +63,13 @@ export default function BettingGameScreen() {
         </View>
 
         {/* Who is playing (each name has its own money and scores) */}
-        <PlayerBar name={player.name} onChangePlayer={changePlayer} />
+        <PlayerBar
+          name={player.name}
+          onChangePlayer={(name) => {
+            setCashedOut(null);
+            changePlayer(name);
+          }}
+        />
 
         {/* Toggle between the two games */}
         <Switch onSwitch={setisSwitch} isSwitch={isSwitch} />
@@ -66,14 +77,23 @@ export default function BettingGameScreen() {
         {/* Balance and how much to bet */}
         <BetPanel
           balance={player.balance}
+          bestBalance={player.bestBalance}
+          canCashOut={canCashOut}
+          onCashOut={() => setCashedOut(cashOut())}
           betText={betText}
           onChangeBet={setBetText}
           problem={loaded && player.balance >= 1 ? betProblem : undefined}
           onRefill={refill}
         />
 
-        {/* Show the selected game (each has its own ROLL button) */}
-        {isSwitch ? (
+        {/* After cashing out show the summary, otherwise the selected game (each has its own ROLL button) */}
+        {cashedOut !== null ? (
+          <CashOut
+            amount={cashedOut}
+            bestBalance={player.bestBalance}
+            onPlayAgain={() => setCashedOut(null)}
+          />
+        ) : isSwitch ? (
           <PickNumber
             bet={bet}
             canBet={canBet}

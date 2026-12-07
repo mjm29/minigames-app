@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { BettingGame } from '@/constants/BettingRules';
 import {
   applyBet,
+  cashOut,
   emptySave,
   loadSave,
   rankPlayers,
@@ -49,6 +50,13 @@ export function useBetting() {
     setSave((prev) => refillBalance(prev, prev.currentPlayerId));
   }, []);
 
+  // Ends the round and returns how much the player walked away with
+  const cashOutCurrentPlayer = useCallback(() => {
+    const amount = player.balance;
+    setSave((prev) => cashOut(prev, prev.currentPlayerId));
+    return amount;
+  }, [player.balance]);
+
   const resetCurrentPlayer = useCallback(() => {
     setSave((prev) => resetPlayer(prev, prev.currentPlayerId));
   }, []);
@@ -57,5 +65,14 @@ export function useBetting() {
     setSave((prev) => switchPlayer(prev, name));
   }, []);
 
-  return { loaded, player, leaderboard, settleBet, refill, resetCurrentPlayer, changePlayer };
+  return {
+    loaded,
+    player,
+    leaderboard,
+    settleBet,
+    refill,
+    cashOut: cashOutCurrentPlayer,
+    resetCurrentPlayer,
+    changePlayer,
+  };
 }
